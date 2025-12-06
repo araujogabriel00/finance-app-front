@@ -37,7 +37,7 @@ export class RecurringService {
         params: params,
       })
       .subscribe({
-        next: (bills) => {
+        next: (bills: any) => {
           console.log('Loaded bills successfully:', bills);
           this.state.next({
             ...this.state.getValue(),
@@ -45,7 +45,7 @@ export class RecurringService {
             loading: false,
           });
         },
-        error: (e) => {
+        error: (e: any) => {
           console.log('Error loading bills:', e);
           this.updateLoading(false);
         },
