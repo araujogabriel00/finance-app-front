@@ -1,6 +1,9 @@
-<h1 class="color-g-9 font-s-1 font-w-7 font-lh-120 m-t-1 m-b-1">
-  Transactions
-</h1>
+<header class="p-t-1 p-b-1 flex just-s-b align-c">
+  <h1 class="color-g-9 font-s-1 font-w-7 font-lh-120 m-t-1 m-b-1">
+    Transactions
+  </h1>
+  <app-add-transactions></app-add-transactions>
+</header>
 <section class="bg-w border-r-150 m-t-4 p-t-4 p-r-4 p-b-4 p-l-4">
   <header class="flex just-s-b gap-300">
     <app-search-bar type="transactions" class="w-100"></app-search-bar>
@@ -16,3 +19,4 @@
     <app-page-nav type="next"></app-page-nav>
   </nav>
 </section>
+<router-outlet></router-outlet>

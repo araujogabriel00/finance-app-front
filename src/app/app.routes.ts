@@ -12,6 +12,7 @@ import { SignUpComponent } from './pages/auth/sign-up/sign-up.component';
 import { authGuard } from './guards/auth/auth.guard';
 import { loginGuard } from './guards/login/login.guard';
 import { LayoutComponent } from './layout/layout.component';
+import { AddNewTransactionsComponent } from './pages/add-new-transactions/add-new-transactions.component';
 
 export const routes: Routes = [
   {
@@ -26,14 +27,6 @@ export const routes: Routes = [
         pathMatch: 'full',
       },
       { path: 'overview', component: OverviewComponent },
-      {
-        path: 'transactions',
-        loadComponent: () =>
-          import('./pages/transactions/transactions.component').then(
-            (m) => m.TransactionsComponent
-          ),
-        data: { preload: true },
-      },
       {
         path: 'budgets',
         loadComponent: () =>
@@ -54,6 +47,28 @@ export const routes: Routes = [
             path: 'delete/:index',
             component: DeleteComponent,
           },
+        ],
+      },
+            {
+        path: 'transactions',
+        loadComponent: () =>
+          import('./pages/transactions/transactions.component').then(
+            (m) => m.TransactionsComponent
+          ),
+        data: { preload: true },
+        children: [
+          {
+            path: 'add',
+            component: AddNewTransactionsComponent,
+          },
+/*           {
+            path: 'edit/:index',
+            component: EditTransactionsComponent,
+          },
+          {
+            path: 'delete/:index',
+            component: DeleteComponent,
+          }, */
         ],
       },
       {

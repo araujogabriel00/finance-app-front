@@ -1,0 +1,36 @@
+<section id="overlay" class="h-100 w-100 flex just-c align-c">
+  <form
+    (ngSubmit)="submitForm()"
+    [formGroup]="addTransactionForm"
+    class="p-t-4 p-r-4 p-b-4 p-l-4 bg-w border-r-150 flex flex-d-c gap-250"
+  >
+    <header class="flex just-s-b align-c">
+      <h2 class="color-g-9 font-s-1 font-w-7 font-lh-120">Add New Transaction</h2>
+      <img
+        (click)="exitPage()"
+        src="assets/budgets/close-button.svg"
+        alt="close-button"
+      />
+    </header>
+    <p class="color-g-5 font-s-4 font-w-4 font-lh-150">
+      Choose a category to set a transaction amount. These categories can help you
+      monitor transactions.
+    </p>
+    <ul class="flex flex-d-c gap-200">
+      <app-add-category
+        [usedCategories]="usedCategories"
+        formControlName="category"
+      ></app-add-category>
+      <app-add-amount
+        title="Set transaction amount"
+        formControlName="amount"
+      ></app-add-amount>
+    </ul>
+    @if(errors){
+    <p class="color-red font-s-4 font-w-4 font-lh-150">
+      {{ errors }}
+    </p>
+    }
+    <app-add-button text="Add Transaction" type="submit"></app-add-button>
+  </form>
+</section>

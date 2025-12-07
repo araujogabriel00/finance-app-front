@@ -1,8 +1,9 @@
-import { inject, Injectable } from '@angular/core';
-import { BehaviorSubject, finalize, map } from 'rxjs';
-import { Transactions } from '../../types/transactions';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { BehaviorSubject, finalize, map, Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { Transactions } from '../../types/transactions';
+import { AuthService } from '../auth/auth.service';
 
 interface State {
   transactions: Transactions[];
@@ -22,8 +23,6 @@ interface PageState {
   providedIn: 'root',
 })
 export class TransactionsService {
-  baseUrl = environment.apiUrl;
-
   /* State */
   private state: BehaviorSubject<State> = new BehaviorSubject<State>({
     transactions: [],
@@ -45,23 +44,32 @@ export class TransactionsService {
 
   pageState$ = this.pageState.asObservable();
 
-  http = inject(HttpClient);
+  private transactions: BehaviorSubject<Transactions[]> = new BehaviorSubject<
+    Transactions[]
+  >([]);
 
-  constructor() {}
+  private loading: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(
+    true
+  );
 
-  /* Load transactions for transactions page*/
+  loading$ = this.loading.asObservable();
+
+  transactions$: Observable<Transactions[]> = this.transactions.asObservable();
+
+  authService = inject(AuthService);
+
+  baseURL = `${environment.apiUrl}/api/v1/transactions`;
+
+  constructor(private http: HttpClient) {
+    this.loadTransactions();
+  }
+
+  /* Load transactions for transactions page */
   loadTransactions() {
     this.updateMainLoading(true);
-    let params = new HttpParams()
-      .set('category', this.state.getValue().category)
-      .set('page', this.pageState.getValue().currentPage)
-      .set('search', this.state.getValue().search)
-      .set('sort', this.state.getValue().sort);
-
+    this.loading.next(true);
     this.http
-      .get<any>(`${this.baseUrl}/api/v1/transactions`, {
-        params: params,
-      })
+      .get<any>(`${this.baseURL}`, {})
       .pipe(
         map((data) => {
           this.generatePageButtons(data.totalPages);
@@ -69,11 +77,33 @@ export class TransactionsService {
         })
       )
       .subscribe((transactions) => {
-        this.state.next({ ...this.state.getValue(), transactions });
-        this.updateMainLoading(false);
+        this.transactions.next(transactions);
+        this.loading.next(false);
       });
   }
 
+  addTransaction(newTransaction: Transactions) {
+    if (this.authService.getDemo()) {
+      this.demoAdd(newTransaction);
+    } else {
+      this.http.post<Transactions>(this.baseURL, newTransaction).subscribe({
+        error: (e) => console.log('An error has occurred', e),
+        complete: () => {
+          this.loadTransactions();
+          console.log('Transaction added successfully');
+        },
+      });
+    }
+  }
+
+  demoAdd(newTransaction: Transactions) {
+    this.loading.next(true);
+    this.transactions.next([
+      ...this.transactions.getValue(),
+      { ...newTransaction, id: 0 },
+    ]);
+    this.loading.next(false);
+  }
   /* Transactions displayed on transactions page */
   getTransactions() {
     return this.state$.pipe(map((state) => state.transactions));
@@ -99,7 +129,7 @@ export class TransactionsService {
       .set('search', '');
 
     return this.http
-      .get<any>(`${this.baseUrl}/api/v1/transactions`, {
+      .get<any>(`${this.baseURL}`, {
         params: params,
       })
       .pipe(
