@@ -7,12 +7,14 @@ import {
 } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Subscription, take } from 'rxjs';
+import { InputTextComponent } from '../../input-text/input-text.component';
 import { CATEGORIES } from '../../types/categories';
 import { Transactions } from '../../types/transactions';
 import { TransactionsService } from './../../services/transactions/transactions.service';
 import { AddButtonComponent } from './add-button/add-button.component';
 import { AddCategoryComponent } from './add-category/add-category.component';
 import { AddAmountComponent } from './add-transaction/add-amount.component';
+import { AddSpendComponent } from "../add-new-budgets/add-spend/add-spend.component";
 
 @Component({
   selector: 'app-add-new-transactions',
@@ -22,7 +24,9 @@ import { AddAmountComponent } from './add-transaction/add-amount.component';
     AddButtonComponent,
     ReactiveFormsModule,
     AddAmountComponent,
-  ],
+    InputTextComponent,
+    AddSpendComponent
+],
   templateUrl: './add-new-transactions.component.html',
   styleUrl: './add-new-transactions.component.css',
 })
@@ -74,7 +78,10 @@ export class AddNewTransactionsComponent implements OnDestroy {
   loadForm() {
     this.addTransactionForm = this.fb.group({
       category: ['', Validators.required],
-      amount: [0, [Validators.required, Validators.min(1), Validators.max(9999999)]],
+      amount: [
+        0,
+        [Validators.required, Validators.min(1), Validators.max(9999999)],
+      ],
     });
   }
 

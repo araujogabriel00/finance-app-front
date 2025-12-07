@@ -21,6 +21,7 @@ export class AddAmountComponent implements ControlValueAccessor {
   value!: number;
 
   onChanges = (value: number) => {};
+
   onTouched = () => {};
 
   writeValue(value: number): void {
