@@ -17,6 +17,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 export class InputTextComponent implements ControlValueAccessor {
   @Input() title!: string;
+  @Input() placeholder!: string;
 
   value!: string;
 
@@ -35,17 +36,10 @@ export class InputTextComponent implements ControlValueAccessor {
   }
 
   onInput(event: any) {
-    //this.checkLength(event);
     let text = String(event.target.value);
     this.value = text;
     this.onChanges(text);
     this.onTouched();
   }
 
-  /* checkLength(event: any) {
-    const input = event.target as HTMLInputElement;
-    if (input.value.length > 7) {
-      input.value = input.value.slice(0, 7); // Limit to 10 digits
-    }
-  } */
 }

@@ -23,14 +23,37 @@
         [usedCategories]="usedCategories"
         formControlName="category"
       ></app-add-category>
-      <!-- <app-add-amount
+      @if(addTransactionForm.get('category')?.invalid && addTransactionForm.get('category')?.touched){
+        <p class="color-red font-s-5 font-w-4 font-lh-150" style="margin-top: -8px;">
+          {{ getErrosCategoria() }}
+        </p>
+      }
+      <app-add-amount
         title="Set transaction amount"
         formControlName="amount"
       ></app-add-amount>
+      @if(addTransactionForm.get('amount')?.invalid && addTransactionForm.get('amount')?.touched){
+        <p class="color-red font-s-5 font-w-4 font-lh-150" style="margin-top: -12px;">
+          {{ getErrosValor() }}
+        </p>
+      }
       <app-input-text
+        placeholder="e.g. Grocery Shopping"
         title="Add transaction name"
         formControlName="name"
-      ></app-input-text> -->
+      ></app-input-text>
+      @if(addTransactionForm.get('name')?.invalid && addTransactionForm.get('name')?.touched){
+        <p class="color-red font-s-5 font-w-4 font-lh-150" style="margin-top: -12px;">
+          {{ getNomeTransacaoErros() }}
+        </p>
+      }
+      <app-input-date title="Data da Transação" formControlName="date">
+      </app-input-date>
+      @if(addTransactionForm.get('date')?.invalid && addTransactionForm.get('date')?.touched){
+        <p class="color-red font-s-5 font-w-4 font-lh-150" style="margin-top: -12px;">
+          {{ getDateErrorMessage() }}
+        </p>
+      }
     </ul>
     @if(errors){
     <p class="color-red font-s-4 font-w-4 font-lh-150">
